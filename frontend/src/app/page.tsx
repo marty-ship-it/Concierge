@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { QRCodeSVG } from "qrcode.react";
 
 export default function Home() {
+  const baseUrl = typeof window !== "undefined" ? window.location.origin : "http://localhost:3000";
   // Demo QR codes from seed data
   const demoLocations = [
     { code: "HTN-MB-F1-C3", name: "Men's Bathroom - Cubicle 3" },
@@ -24,25 +28,33 @@ export default function Home() {
             Demo QR Codes
           </h2>
           <p className="text-sm text-gray-600 mb-4">
-            In production, guests scan QR codes placed around the venue.
-            For testing, click any link below to simulate a scan:
+            Scan any QR code below with your phone, or click the link to test:
           </p>
-          <div className="space-y-2">
+          <div className="space-y-4">
             {demoLocations.map((loc) => (
-              <Link
+              <div
                 key={loc.code}
-                href={`/r/${loc.code}`}
-                className="block p-3 bg-gray-50 rounded-lg hover:bg-blue-50
-                         hover:border-blue-200 border border-gray-200
-                         transition-colors"
+                className="p-4 bg-gray-50 rounded-lg border border-gray-200"
               >
-                <span className="font-mono text-sm text-blue-600">
-                  /r/{loc.code}
-                </span>
-                <span className="text-gray-500 text-sm ml-2">
-                  → {loc.name}
-                </span>
-              </Link>
+                <Link
+                  href={`/r/${loc.code}`}
+                  className="block hover:text-blue-600 transition-colors"
+                >
+                  <span className="font-mono text-sm text-blue-600">
+                    /r/{loc.code}
+                  </span>
+                  <span className="text-gray-500 text-sm ml-2">
+                    → {loc.name}
+                  </span>
+                </Link>
+                <div className="mt-3 flex justify-center">
+                  <QRCodeSVG
+                    value={`${baseUrl}/r/${loc.code}`}
+                    size={120}
+                    level="M"
+                  />
+                </div>
+              </div>
             ))}
           </div>
         </div>
